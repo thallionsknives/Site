@@ -114,6 +114,8 @@ h1 {
   font-size: clamp(2.7rem, 7.2vw, 5.4rem); line-height: 1.02; letter-spacing: -.025em;
   margin: 0 0 .5em; max-width: 13ch;
 }
+/* Essai : Monotype Corsiva sur le titre d'accueil. Pour revenir en arrière, supprimez cette règle. */
+#accroche { font-family: 'Monotype Corsiva', var(--serif); font-weight: 400; }
 .intro { max-width: 46ch; color: var(--gris); font-size: 1.15rem; margin: 0; }
 
 .lame { width: 100%; height: auto; margin-top: clamp(40px, 7vw, 88px); overflow: visible; }
