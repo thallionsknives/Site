@@ -148,6 +148,8 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 3.6vw
 .texte-long { max-width: 60ch; margin: 0 0 1.6em; }
 
 .bloc-tete { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vw, 48px); }
+/* Titres des parties soulignés. Pour revenir en arrière, supprimez cette règle. */
+.bloc h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .bloc-tete h2 { margin-bottom: .15em; }
 .compte { margin: 0; color: var(--gris); font-size: .95rem; }
 .texte-collection { max-width: 56ch; margin: 0 0 .6em; color: var(--acier); }
