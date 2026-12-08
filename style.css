@@ -115,7 +115,7 @@ h1 {
   margin: 0 0 .5em; max-width: 13ch;
 }
 /* Essai : police Tangerine sur le titre d'accueil. Pour revenir en arrière, supprimez cette règle. */
-#accroche { font-family: 'Tangerine', var(--serif); font-weight: 700; font-size: clamp(3.8rem, 10vw, 7.5rem); line-height: .95; letter-spacing: 0; max-width: 7em; }
+#accroche { font-family: 'Tangerine', var(--serif); font-weight: 700; font-size: clamp(4.4rem, 11.5vw, 8.6rem); line-height: .95; letter-spacing: 0; max-width: 7em; }
 .intro { max-width: 46ch; color: var(--gris); font-size: 1.15rem; margin: 0; }
 
 .lame { width: 100%; height: auto; margin-top: clamp(40px, 7vw, 88px); overflow: visible; }
