@@ -656,6 +656,12 @@
       f.elements.longueur.value = c.longueur || '';
       f.elements.manche.value = c.manche || '';
       f.elements.lame.value = c.lame || '';
+      f.elements.guillochage.value = c.guillochage || '';
+      f.elements.finition.value = c.finition || '';
+      f.elements.incrustation.value = c.incrustation || '';
+      f.elements.rivet.value = c.rivet || '';
+      f.elements.insertion.value = c.insertion || '';
+      f.elements.separation.value = c.separation || '';
       f.elements.description.value = c.description || '';
       f.elements.lien.value = c.lienAchat || '';
     }
@@ -741,6 +747,12 @@
         longueur: f.elements.longueur.value.trim(),
         lame: f.elements.lame.value.trim(),
         manche: f.elements.manche.value.trim(),
+        guillochage: f.elements.guillochage.value.trim(),
+        finition: f.elements.finition.value.trim(),
+        incrustation: f.elements.incrustation.value.trim(),
+        rivet: f.elements.rivet.value.trim(),
+        insertion: f.elements.insertion.value.trim(),
+        separation: f.elements.separation.value.trim(),
         lienAchat: lien,
         description: f.elements.description.value.trim(),
         photos,

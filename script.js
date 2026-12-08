@@ -238,7 +238,8 @@
       el('div', { class: 'statut statut-' + st, text: STATUTS[st] })
     );
 
-    const specs = [['Longueur', c.longueur], ['Lame', c.lame], ['Manche', c.manche]]
+    const specs = [['Longueur', c.longueur], ['Lame', c.lame], ['Manche', c.manche],
+      ['Guillochage', c.guillochage], ['Finition de la lame', c.finition], ['Incrustation', c.incrustation], ['Rivet décoratif', c.rivet], ["Insertion d'un autre bois", c.insertion], ['Séparation', c.separation]]
       .filter(([, v]) => typeof v === 'string' && v.trim());
     if (specs.length) {
       const dl = el('dl', { class: 'specs' });
