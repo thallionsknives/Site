@@ -294,7 +294,7 @@
     const cats = (Array.isArray(site.personnalisation) ? site.personnalisation : [])
       .map((x) => {
         const brut = Array.isArray(x && x.photos) ? x.photos : (x && typeof x.photo === 'string' ? [x.photo] : []);
-        return { zoom: !(x && x.zoom === false), titre: x && typeof x.titre === 'string' ? x.titre.trim() : '', photos: brut.filter((p) => typeof p === 'string' && CHEMIN_OK.test(p)) };
+        return { noms: (x && x.noms) || {}, zoom: !(x && x.zoom === false), titre: x && typeof x.titre === 'string' ? x.titre.trim() : '', photos: brut.filter((p) => typeof p === 'string' && CHEMIN_OK.test(p)) };
       })
       .filter((c) => c.photos.length);
     zone.replaceChildren();
@@ -304,16 +304,23 @@
       const titre = el('h3', { class: 'perso-cat-titre', text: t });
       const rangee = el('div', { class: 'perso-photos' });
       c.photos.forEach((chemin, i) => {
-        const etiquette = c.photos.length > 1 ? `${t} (${i + 1}/${c.photos.length})` : t;
+        const libelle = (k) => {
+          const nom = c.noms[c.photos[k]];
+          if (nom) return `${t} : ${nom}`;
+          return c.photos.length > 1 ? `${t} (${k + 1}/${c.photos.length})` : t;
+        };
+        const etiquette = libelle(i);
+        const nomPhoto = c.noms[chemin];
         const image = el('img', { src: chemin, alt: etiquette, decoding: 'async' });
         let b;
         if (c.zoom) {
           b = el('button', { type: 'button', class: 'perso-item', 'aria-label': `Agrandir la photo : ${etiquette}` }, image);
-          b.addEventListener('click', () => ouvrirZoom(i, b, c.photos, (k) => (c.photos.length > 1 ? `${t} (${k + 1}/${c.photos.length})` : t)));
+          b.addEventListener('click', () => ouvrirZoom(i, b, c.photos, libelle));
         } else {
           // Catégorie sans zoom (« zoom: false » dans data/site.json) : simple image, non cliquable
           b = el('div', { class: 'perso-item perso-item-fixe' }, image);
         }
+        if (nomPhoto) b.append(el('span', { class: 'perso-nom', text: nomPhoto }));
         rangee.append(b);
       });
       const bloc = el('div', { class: 'perso-cat reveal' }, titre, rangee);

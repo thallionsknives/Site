@@ -373,6 +373,10 @@
     const photos = Array.isArray(x.photos) ? x.photos.slice() : (typeof x.photo === 'string' ? [x.photo] : []);
     const c = { id: x.id, titre: x.titre || '', photos };
     if (x.zoom === false) c.zoom = false; // option conservée à chaque enregistrement
+    // Noms des photos : { chemin: nom }, seulement pour les photos encore présentes
+    const noms = {};
+    photos.forEach((p) => { if (x.noms && x.noms[p]) noms[p] = x.noms[p]; });
+    if (Object.keys(noms).length) c.noms = noms;
     return c;
   }
 
@@ -398,7 +402,9 @@
         img.addEventListener('error', () => { img.alt = 'En cours de publication…'; });
         const ret = el('button', { type: 'button', text: 'Retirer', 'aria-label': `Retirer cette photo de « ${c.titre} »` });
         ret.addEventListener('click', () => retirerPhotoPerso(c, chemin));
-        grille.append(el('div', { class: 'perso-photo' }, img, ret));
+        const nom = el('input', { type: 'text', value: (c.noms && c.noms[chemin]) || '', maxlength: '60', placeholder: 'Nom de la photo', 'aria-label': 'Nom de la photo' });
+        nom.addEventListener('change', () => nommerPhotoPerso(c.id, chemin, nom.value.trim()));
+        grille.append(el('div', { class: 'perso-photo' }, img, nom, ret));
       });
       if (!c.photos.length) grille.append(el('p', { class: 'aide', text: 'Aucune photo dans cette catégorie.' }));
 
@@ -424,6 +430,23 @@
       return d;
     }, message);
     afficherPerso();
+  }
+
+  // Les noms sont enregistrés l'un après l'autre, sans redessiner la liste (on garde le curseur)
+  let fileNoms = Promise.resolve();
+  function nommerPhotoPerso(id, chemin, nom) {
+    const zone = $('#statut-global');
+    dire(zone, 'Enregistrement du nom…');
+    fileNoms = fileNoms.then(async () => {
+      site = await modifierJSON(FICHIER_SITE, {}, (d) => {
+        const brut = Array.isArray(d.personnalisation) ? d.personnalisation : [];
+        d.personnalisation = brut.map(normaliserPerso).map((x) => (x.id === id
+          ? normaliserPerso(Object.assign({}, x, { noms: Object.assign({}, x.noms, { [chemin]: nom }) }))
+          : x));
+        return d;
+      }, 'Personnalisation : nom d\'une photo');
+      dire(zone, 'Nom enregistré. Le site se met à jour dans environ une minute.');
+    }).catch((e) => dire(zone, e.message, true));
   }
 
   async function renommerPerso(id, titre, champ) {
