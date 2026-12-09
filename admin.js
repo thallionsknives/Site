@@ -810,7 +810,6 @@
     f.elements.accroche.value = site.accroche || '';
     f.elements.intro.value = site.intro || '';
     f.elements.atelier.value = site.atelier || '';
-    f.elements.collection.value = site.collection || '';
     f.elements.personnalisationTexte.value = site.personnalisationTexte || '';
     f.elements.email.value = site.email || '';
     f.elements.compteur.value = site.compteur || '';
@@ -834,7 +833,6 @@
         accroche: f.accroche.value.trim(),
         intro: f.intro.value.trim(),
         atelier: f.atelier.value.trim(),
-        collection: f.collection.value.trim(),
         personnalisationTexte: f.personnalisationTexte.value.trim(),
         email: f.email.value.trim(),
         compteur: code,

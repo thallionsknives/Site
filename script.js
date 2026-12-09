@@ -376,7 +376,6 @@
     remplir('#accroche', site.accroche);
     remplir('#intro', site.intro);
     remplir('#atelier-texte', site.atelier);
-    remplir('#collection-texte', site.collection);
     remplir('#perso-texte', site.personnalisationTexte);
     if (site.nom) document.title = site.nom;
     $('#contact-lien').setAttribute('href', adresseContact(null));
