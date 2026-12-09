@@ -83,7 +83,10 @@
       "photos": [
         "images/personnalisation/le-guillochage-mwwhyubr.webp",
         "images/personnalisation/le-guillochage-mwx97v7t0.webp"
-      ]
+      ],
+      "noms": {
+        "images/personnalisation/le-guillochage-mwwhyubr.webp": "Vague"
+      }
     },
     {
       "id": "les-incrustations-mwzcd4wu",
