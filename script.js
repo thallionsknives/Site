@@ -393,7 +393,10 @@
 
   function remplir(sel, valeur) {
     const n = $(sel);
-    if (n && typeof valeur === 'string' && valeur.trim()) n.textContent = valeur;
+    if (n && typeof valeur === 'string' && valeur.trim()) {
+      n.textContent = valeur;
+      n.style.whiteSpace = 'pre-line'; // respecte les sauts à la ligne saisis dans l'espace privé
+    }
   }
 
   function appliquerSite() {
