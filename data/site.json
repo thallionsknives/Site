@@ -100,7 +100,10 @@
         "images/personnalisation/les-incrustations-mwzcdh7g12.webp",
         "images/personnalisation/les-incrustations-mwzcdi7313.webp"
       ],
-      "zoom": false
+      "zoom": false,
+      "noms": {
+        "images/personnalisation/les-incrustations-mwzcd5x21.webp": "Tryskel"
+      }
     },
     {
       "id": "les-rivets-decoratifs-mxfztjkk",
