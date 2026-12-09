@@ -71,6 +71,30 @@
     maj();
   }
 
+  /* Raccourcis du menu : les photos chargées pendant le défilement décalent la page.
+     On recale donc la section sous l'en-tête une fois le défilement et le chargement terminés. */
+  function raccourcisMenu() {
+    const entete = $('#entete');
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      const id = a.getAttribute('href').slice(1);
+      if (!id || id === 'haut') return;
+      a.addEventListener('click', () => {
+        const cible = document.getElementById(id);
+        if (!cible) return;
+        const ecart = () => cible.getBoundingClientRect().top - entete.offsetHeight;
+        let main = false; // l'utilisateur reprend la main : on ne touche plus à rien
+        const stop = () => { main = true; };
+        ['wheel', 'touchstart', 'keydown'].forEach((n) => window.addEventListener(n, stop, { once: true, passive: true }));
+        const recaler = () => {
+          if (main) return;
+          const e = ecart();
+          if (Math.abs(e) > 3) window.scrollBy({ top: e, behavior: 'instant' });
+        };
+        [900, 1800, 3200].forEach((t) => setTimeout(recaler, t));
+      });
+    });
+  }
+
   function el(tag, props, ...enfants) {
     const n = document.createElement(tag);
     if (props) {
@@ -404,6 +428,7 @@
   async function demarrer() {
     $('#annee').textContent = new Date().getFullYear();
     effetsEntete();
+    raccourcisMenu();
     document.querySelectorAll('.reveal').forEach(surveiller);
 
     // Fenêtre des mentions légales
