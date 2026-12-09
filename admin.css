@@ -124,7 +124,7 @@ fieldset.photos { min-width: 0; max-width: 100%; }
 .perso-liste input[type="text"] { font: 400 1rem var(--sans); color: var(--encre); background: var(--blanc); border: 1px solid var(--lame); border-radius: 2px; padding: .5em .6em; width: 100%; min-width: 0; }
 .perso-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 10px; }
 .perso-photo { display: grid; gap: 6px; min-width: 0; align-content: start; }
-.perso-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--lame); background: var(--papier); }
+.perso-photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; border: 1px solid var(--lame); background: var(--blanc); }
 .perso-photo button, .perso-liste .rangee button { font: 500 .8rem var(--sans); padding: .35em .7em; border: 1px solid var(--lame); background: var(--blanc); border-radius: 2px; cursor: pointer; }
 .perso-liste .rangee { display: flex; gap: 8px; flex-wrap: wrap; }
 .perso-liste .rangee .poignee { border-style: dashed; border-color: var(--gris); background: var(--papier); }
