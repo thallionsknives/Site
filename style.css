@@ -242,7 +242,7 @@ dialog::backdrop { background: rgba(21, 26, 29, .6); }
 .perso-categories { display: grid; gap: clamp(36px, 5vw, 60px); margin-top: clamp(28px, 4vw, 48px); }
 .perso-cat-titre { margin: 0 0 16px; font-family: var(--serif); font-weight: 400; font-size: clamp(1.45rem, 2.4vw, 1.8rem); line-height: 1.2; letter-spacing: -.01em; }
 /* Grille régulière : cases de même taille, mêmes intervalles, noms alignés */
-.perso-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: clamp(14px, 2vw, 24px); align-items: start; }
+.perso-photos { --ecart: clamp(14px, 2vw, 24px); display: grid; grid-template-columns: repeat(auto-fill, minmax(max(min(100%, 150px), calc((100% - 4 * var(--ecart)) / 5)), 1fr)); gap: var(--ecart); align-items: start; }  /* 5 photos par ligne au maximum */
 .perso-item { display: block; width: 100%; margin: 0; padding: 0; font: inherit; border: 0; background: none; cursor: zoom-in; break-inside: avoid; }
 /* Chaque photo garde son propre format : ni recadrage, ni déformation */
 .perso-item img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: var(--blanc); border: 1px solid var(--lame); border-radius: 2px; transition: opacity .3s ease; }
