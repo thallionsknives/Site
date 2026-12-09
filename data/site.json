@@ -162,7 +162,10 @@
       "photos": [
         "images/personnalisation/finition-de-la-lame-mxg7h0v70.webp",
         "images/personnalisation/finition-de-la-lame-mxg7h2ew1.webp"
-      ]
+      ],
+      "noms": {
+        "images/personnalisation/finition-de-la-lame-mxg7h0v70.webp": "Satiné et miroir"
+      }
     }
   ],
   "personnalisationTexte": "Vous pouvez, à la demande, choisir de personnaliser votre couteau parmi la liste des options ci-dessous.\nChaque détail peut être adapté à vos envies tels les incrustations, les rivets simples et les rivets décoratifs, le guillochage, la finition de la lame et les différents bois...\nVoici quelques exemples :"
