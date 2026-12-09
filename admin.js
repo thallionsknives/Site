@@ -377,6 +377,10 @@
     const noms = {};
     photos.forEach((p) => { if (x.noms && x.noms[p]) noms[p] = x.noms[p]; });
     if (Object.keys(noms).length) c.noms = noms;
+    // Références privées (jamais affichées sur le site) : { chemin: réf }
+    const refs = {};
+    photos.forEach((p) => { if (x.refs && x.refs[p]) refs[p] = x.refs[p]; });
+    if (Object.keys(refs).length) c.refs = refs;
     return c;
   }
 
@@ -403,8 +407,10 @@
         const ret = el('button', { type: 'button', text: 'Retirer', 'aria-label': `Retirer cette photo de « ${c.titre} »` });
         ret.addEventListener('click', () => retirerPhotoPerso(c, chemin));
         const nom = el('input', { type: 'text', value: (c.noms && c.noms[chemin]) || '', maxlength: '60', placeholder: 'Nom de la photo', 'aria-label': 'Nom de la photo' });
-        nom.addEventListener('change', () => nommerPhotoPerso(c.id, chemin, nom.value.trim()));
-        grille.append(el('div', { class: 'perso-photo' }, img, nom, ret));
+        nom.addEventListener('change', () => nommerPhotoPerso(c.id, chemin, nom.value.trim(), 'noms'));
+        const ref = el('input', { type: 'text', value: (c.refs && c.refs[chemin]) || '', maxlength: '60', placeholder: 'Référence', 'aria-label': 'Référence (privée, non affichée sur le site)', title: 'Privée : non affichée sur le site' });
+        ref.addEventListener('change', () => nommerPhotoPerso(c.id, chemin, ref.value.trim(), 'refs'));
+        grille.append(el('div', { class: 'perso-photo' }, img, nom, ref, ret));
       });
       if (!c.photos.length) grille.append(el('p', { class: 'aide', text: 'Aucune photo dans cette catégorie.' }));
 
@@ -434,18 +440,18 @@
 
   // Les noms sont enregistrés l'un après l'autre, sans redessiner la liste (on garde le curseur)
   let fileNoms = Promise.resolve();
-  function nommerPhotoPerso(id, chemin, nom) {
+  function nommerPhotoPerso(id, chemin, nom, cle) {
     const zone = $('#statut-global');
-    dire(zone, 'Enregistrement du nom…');
+    dire(zone, 'Enregistrement…');
     fileNoms = fileNoms.then(async () => {
       site = await modifierJSON(FICHIER_SITE, {}, (d) => {
         const brut = Array.isArray(d.personnalisation) ? d.personnalisation : [];
         d.personnalisation = brut.map(normaliserPerso).map((x) => (x.id === id
-          ? normaliserPerso(Object.assign({}, x, { noms: Object.assign({}, x.noms, { [chemin]: nom }) }))
+          ? normaliserPerso(Object.assign({}, x, { [cle]: Object.assign({}, x[cle], { [chemin]: nom }) }))
           : x));
         return d;
       }, 'Personnalisation : nom d\'une photo');
-      dire(zone, 'Nom enregistré. Le site se met à jour dans environ une minute.');
+      dire(zone, cle === 'refs' ? 'Référence enregistrée.' : 'Nom enregistré. Le site se met à jour dans environ une minute.');
     }).catch((e) => dire(zone, e.message, true));
   }
 
