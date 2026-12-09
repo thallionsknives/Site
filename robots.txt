@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thallionsknives.github.io/site/sitemap.xml
+Sitemap: https://lescouteauxdethallions.fr/sitemap.xml

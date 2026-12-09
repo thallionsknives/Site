@@ -8,13 +8,13 @@ Ce site est 100 % statique (HTML, CSS, JavaScript). Il n'a pas de serveur : GitH
 2. Cliquez sur **New repository**. Nom du dépôt : `site`. Choisissez **Public** (nécessaire pour GitHub Pages gratuit). Cochez **Add a README file**, puis **Create repository**.
 3. Dans le dépôt, cliquez sur **Add file > Upload files**. Glissez-y **tout le contenu** du dossier du site (les fichiers et les dossiers `data` et `images`). Cliquez sur **Commit changes**.
 4. Allez dans **Settings > Pages**. Sous **Branch**, choisissez `main` et le dossier `/ (root)`, puis **Save**.
-5. Après une à deux minutes, le site est en ligne à l'adresse : `https://thallionsknives.github.io/site/`
+5. Après une à deux minutes, le site est en ligne à l'adresse : `https://lescouteauxdethallions.fr/`
 
-Un nom de domaine personnalisé (par exemple lescouteauxdethallions.fr) se branche plus tard dans **Settings > Pages > Custom domain**.
+Votre site est relié au nom de domaine lescouteauxdethallions.fr (réglé dans **Settings > Pages > Custom domain**, avec le fichier `CNAME` du dépôt : ne le supprimez pas).
 
 ## 2. Ajouter des photos et des couteaux sans toucher au code
 
-Votre espace privé est à l'adresse : `https://thallionsknives.github.io/site/atelier-prive.html`
+Votre espace privé est à l'adresse : `https://lescouteauxdethallions.fr/atelier-prive.html`
 Sur le site public, **cliquez 5 fois de suite sur le « © » tout en bas** : vous y arrivez.
 
 ### Créer votre jeton d'accès (une seule fois)
