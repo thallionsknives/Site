@@ -131,20 +131,31 @@
     } catch (e) {
       throw new Error(`La photo « ${fichier.name} » n'est pas dans un format pris en charge. Utilisez un JPEG ou un PNG.`);
     }
-    const max = 1600;
-    const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.round(bmp.width * k);
-    canvas.height = Math.round(bmp.height * k);
-    const g = canvas.getContext('2d');
-    g.fillStyle = '#fff';
-    g.fillRect(0, 0, canvas.width, canvas.height);
-    g.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-    if (bmp.close) bmp.close();
-    // WebP si le navigateur sait l'écrire, sinon JPEG
-    let url = canvas.toDataURL('image/webp', 0.85);
+    // Poids visé : environ 250 Ko par photo. On baisse d'abord la qualité,
+    // puis, pour les photos très détaillées, la taille (1600 puis 1400 px).
+    const CIBLE = 250 * 1024;
+    const poids = (u) => Math.round((u.length - u.indexOf(',') - 1) * 0.75);
+    let url = '';
     let ext = 'webp';
-    if (!url.startsWith('data:image/webp')) { url = canvas.toDataURL('image/jpeg', 0.86); ext = 'jpg'; }
+    for (const max of [1600, 1400]) {
+      const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(bmp.width * k);
+      canvas.height = Math.round(bmp.height * k);
+      const g = canvas.getContext('2d');
+      g.fillStyle = '#fff';
+      g.fillRect(0, 0, canvas.width, canvas.height);
+      g.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      for (const q of [0.82, 0.76, 0.70]) {
+        // WebP si le navigateur sait l'écrire, sinon JPEG
+        url = canvas.toDataURL('image/webp', q);
+        ext = 'webp';
+        if (!url.startsWith('data:image/webp')) { url = canvas.toDataURL('image/jpeg', q + 0.02); ext = 'jpg'; }
+        if (poids(url) <= CIBLE) break;
+      }
+      if (poids(url) <= CIBLE) break;
+    }
+    if (bmp.close) bmp.close();
     return { b64: url.split(',')[1], ext };
   }
 
