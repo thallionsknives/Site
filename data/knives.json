@@ -136,11 +136,17 @@
     {
       "id": "kiridashi-mv19elug",
       "nom": "Le Kiridashi",
-      "prix": null,
+      "prix": 50,
       "statut": "commande",
       "longueur": "9 cm",
       "lame": "Acier inoxydable, 3,5 cm",
       "manche": "pêcher",
+      "guillochage": "",
+      "finition": "Miroir",
+      "incrustation": "",
+      "rivet": "",
+      "insertion": "",
+      "separation": "",
       "lienAchat": "",
       "description": "Kiridashi \n- Manche en pêcher stabilisé\n- Lame acier inoxydable X50CrMoV15",
       "photos": [
