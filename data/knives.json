@@ -1,23 +1,6 @@
 {
   "couteaux": [
     {
-      "id": "le-punisher-mxf0ld9u",
-      "nom": "Le Punisher",
-      "prix": null,
-      "statut": "disponible",
-      "longueur": "20,5 cm",
-      "lame": "10,5 cm en acier inoxydable",
-      "manche": "Chêne stabilisé",
-      "lienAchat": "",
-      "description": "Couteau fixe \nManche en chêne stabilisé avec insertion de frêne stabilisé bleu.\nSéparations en fibre de verre blanche.\nGuillochage épines de rose.\nIncrustation punisher diam. 8 mm",
-      "photos": [
-        "images/couteaux/le-punisher-mxf0ld9u-mxf0ldj11.webp",
-        "images/couteaux/le-punisher-mxf0ld9u-mxf0lfjr2.webp",
-        "images/couteaux/le-punisher-mxf0ld9u-mxf0lho13.webp"
-      ],
-      "date": "2026-12-08"
-    },
-    {
       "id": "le-triskel-mwwkac54",
       "nom": "Le Triskel",
       "prix": null,
