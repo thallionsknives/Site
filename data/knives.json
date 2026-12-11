@@ -49,11 +49,17 @@
     {
       "id": "le-mignon-mvqrvyju",
       "nom": "Le Mignon",
-      "prix": null,
+      "prix": 60,
       "statut": "disponible",
       "longueur": "16 cm",
       "lame": "Acier inoxydable, 8,5 cm, 2 mm d'épaisseur",
       "manche": "chêne stabilisé",
+      "guillochage": "Vague",
+      "finition": "Miroir",
+      "incrustation": "",
+      "rivet": "Oui",
+      "insertion": "",
+      "separation": "",
       "lienAchat": "",
       "description": "Petit couteau pratique en acier inoxydable (X50CrMoV15) de 2 mm d'épaisseur. Cette finesse de lame la rend souple mais toutefois résiliente.",
       "photos": [
