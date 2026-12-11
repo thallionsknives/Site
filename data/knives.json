@@ -1,6 +1,29 @@
 {
   "couteaux": [
     {
+      "id": "le-b-o-t-mxj0h09p",
+      "nom": "Le B.O.T.",
+      "prix": 80,
+      "statut": "commande",
+      "longueur": "21",
+      "lame": "Acier inoxydable, 10cm",
+      "manche": "Chêne échauffé, stabilisé",
+      "guillochage": "Épines de rose",
+      "finition": "Miroir",
+      "incrustation": "",
+      "rivet": "Mosaïque",
+      "insertion": "",
+      "separation": "",
+      "lienAchat": "",
+      "description": "",
+      "photos": [
+        "images/couteaux/le-b-o-t-mxj0h09p-mxj0h0j41.webp",
+        "images/couteaux/le-b-o-t-mxj0h09p-mxj0h2bg2.webp",
+        "images/couteaux/le-b-o-t-mxj0h09p-mxj0h3yq3.webp"
+      ],
+      "date": "2026-12-11"
+    },
+    {
       "id": "le-triskel-mwwkac54",
       "nom": "Le Triskel",
       "prix": 140,
