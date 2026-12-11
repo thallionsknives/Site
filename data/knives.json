@@ -114,11 +114,17 @@
     {
       "id": "laurent-mv191pmy",
       "nom": "Laurent",
-      "prix": null,
+      "prix": 65,
       "statut": "commande",
       "longueur": "12,5 cm",
       "lame": "Acier inoxydable, 5 cm",
       "manche": "pêcher",
+      "guillochage": "Épines de rose",
+      "finition": "Miroir",
+      "incrustation": "",
+      "rivet": "Oui",
+      "insertion": "",
+      "separation": "",
       "lienAchat": "",
       "description": "Couteau à huître\n- Manche ergonomique en pêcher\n- lame inoxydable : X50CrMoV15 avec guillochage\n- Rivet mosaïque",
       "photos": [
