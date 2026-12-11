@@ -94,21 +94,6 @@
       "date": "2026-10-09"
     },
     {
-      "id": "kiridashi-mv19elug",
-      "nom": "Le Kiridashi",
-      "prix": null,
-      "statut": "disponible",
-      "longueur": "9 cm",
-      "lame": "Acier inoxydable, 3,5 cm",
-      "manche": "pêcher",
-      "lienAchat": "",
-      "description": "Kiridashi \n- Manche en pêcher stabilisé\n- Lame acier inoxydable X50CrMoV15",
-      "photos": [
-        "images/couteaux/kiridashi-mv19elug-mv19elwg0.webp"
-      ],
-      "date": "2026-10-09"
-    },
-    {
       "id": "laurent-mv191pmy",
       "nom": "Laurent",
       "prix": null,
@@ -121,6 +106,21 @@
       "photos": [
         "images/couteaux/laurent-mv191pmy-mv191pp10.webp",
         "images/couteaux/laurent-mv191pmy-mv191r3d1.webp"
+      ],
+      "date": "2026-10-09"
+    },
+    {
+      "id": "kiridashi-mv19elug",
+      "nom": "Le Kiridashi",
+      "prix": null,
+      "statut": "disponible",
+      "longueur": "9 cm",
+      "lame": "Acier inoxydable, 3,5 cm",
+      "manche": "pêcher",
+      "lienAchat": "",
+      "description": "Kiridashi \n- Manche en pêcher stabilisé\n- Lame acier inoxydable X50CrMoV15",
+      "photos": [
+        "images/couteaux/kiridashi-mv19elug-mv19elwg0.webp"
       ],
       "date": "2026-10-09"
     },
