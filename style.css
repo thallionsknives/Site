@@ -349,3 +349,12 @@ dialog::backdrop { background: rgba(21, 26, 29, .6); }
   .menu { gap: 4px; }
   .menu a { font-size: .72rem; }
 }
+
+/* Menu : trait fin entre les rubriques (lisible aussi sur téléphone) */
+.menu { gap: 0; }
+.menu li { position: relative; padding-inline: clamp(10px, 1.6vw, 18px); }
+.menu li:first-child { padding-left: 0; }
+.menu li:last-child { padding-right: 0; }
+.menu li + li::before { content: ''; position: absolute; left: 0; top: 50%; width: 1px; height: 16px; transform: translateY(-50%); background: rgba(88, 100, 106, .5); }
+@media (max-width: 560px) { .menu li { padding-inline: 8px; } .menu li:first-child { padding-left: 0; } .menu li:last-child { padding-right: 0; } }
+@media (max-width: 340px) { .menu li { padding-inline: 4px; } }
