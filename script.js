@@ -442,6 +442,14 @@
     mentions.addEventListener('click', (e) => { if (e.target === mentions) mentions.close(); });
     mentions.addEventListener('close', () => ouvrirMentions.focus());
 
+    // Fenêtre des conditions générales de vente
+    const cgv = $('#cgv');
+    const ouvrirCgv = $('#ouvrir-cgv');
+    ouvrirCgv.addEventListener('click', () => cgv.showModal());
+    $('#cgv-fermer').addEventListener('click', () => cgv.close());
+    cgv.addEventListener('click', (e) => { if (e.target === cgv) cgv.close(); });
+    cgv.addEventListener('close', () => ouvrirCgv.focus());
+
     // Visionneuse de photos
     const zoom = $('#zoom');
     $('#zoom-fermer').addEventListener('click', () => zoom.close());

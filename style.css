@@ -358,3 +358,5 @@ dialog::backdrop { background: rgba(21, 26, 29, .6); }
 .menu li + li::before { content: ''; position: absolute; left: 0; top: 50%; width: 1px; height: 16px; transform: translateY(-50%); background: rgba(88, 100, 106, .5); }
 @media (max-width: 560px) { .menu li { padding-inline: 8px; } .menu li:first-child { padding-left: 0; } .menu li:last-child { padding-right: 0; } }
 @media (max-width: 340px) { .menu li { padding-inline: 4px; } }
+
+.pied-liens { display: inline-flex; gap: 22px; flex-wrap: wrap; }
