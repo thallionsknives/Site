@@ -136,6 +136,7 @@ h1 {
 .fond-atelier h2 { color: #fff; }
 .fond-contact { background: #EAE2D0; }
 .fond-contact .texte-long { color: var(--encre); }
+.contact-tel a { color: inherit; font-weight: 600; white-space: nowrap; text-decoration-color: var(--laiton); text-underline-offset: 5px; }
 
 /* Autoriser les retours à la ligne*/
 #atelier-texte {
