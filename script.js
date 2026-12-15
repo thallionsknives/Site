@@ -196,7 +196,11 @@
   function rendre() {
     const grille = $('#grille');
     grille.replaceChildren();
-    const liste = couteaux;
+    // Les disponibles d'abord, puis du plus récent au plus ancien (date de création de la fiche).
+    // Le tri est stable : à date égale, l'ordre de l'espace privé est conservé.
+    const liste = [...couteaux].sort((a, b) =>
+      (statutDe(a) === 'commande') - (statutDe(b) === 'commande') ||
+      String(b.date || '').localeCompare(String(a.date || '')));
     liste.forEach((c, i) => {
       const b = carte(c);
       b.classList.add('reveal');
