@@ -290,13 +290,6 @@
     return action('Réorganisation', () => sauverAtelier((l) => reordonner(l, ordre, (x) => x), 'Atelier : ordre des photos'));
   }
 
-  function reordonnerCouteaux(ordre) {
-    return action('Réorganisation', () => modifierJSON(FICHIER_COUTEAUX, { couteaux: [] }, (d) => {
-      d.couteaux = reordonner(d.couteaux || [], ordre, (x) => x.id);
-      return d;
-    }, 'Ordre des couteaux'));
-  }
-
   /* Glisser-déposer (souris et doigt) : on attrape la poignée « ⠿ » et on déplace l'élément ;
      au clavier, la poignée réagit aux flèches. */
   function activerTri(liste, surFin) {
@@ -614,7 +607,11 @@
       ul.append(el('li', { class: 'vide-liste', text: 'Aucun couteau pour le moment. Ajoutez le premier avec le bouton ci-dessus.' }));
       return;
     }
-    couteaux.forEach((c) => {
+    // Même ordre que sur le site : disponibles d'abord, puis du plus récent au plus ancien
+    const triee = [...couteaux].sort((a, b) =>
+      (statutDe(a) === 'commande') - (statutDe(b) === 'commande') ||
+      String(b.date || '').localeCompare(String(a.date || '')));
+    triee.forEach((c) => {
       const photo = (c.photos || [])[0];
       const vignette = photo
         ? el('img', { class: 'mini-photo', src: photo, alt: '' })
@@ -635,14 +632,12 @@
       const raz = el('button', { type: 'button', class: 'raz', text: '↺', title: 'Remettre le compteur à 0', 'aria-label': `Remettre à 0 le compteur de ${c.nom || 'ce couteau'}` });
       raz.addEventListener('click', () => remettreAZero('/couteau/' + c.id, `« ${c.nom || 'ce couteau'} »`));
       ul.append(el('li', { 'data-cle': c.id || '' },
-        couteaux.length > 1 ? el('button', { type: 'button', class: 'poignee', text: '⠿ Glisser', title: 'Glisser pour changer l\'ordre (ou flèches du clavier)' }) : null,
         el('div', { class: 'vignette-col' }, vignette, el('span', { class: 'vues-ligne' }, vues, raz)),
         el('div', null,
           el('div', { class: 'nom-ligne', text: c.nom || 'Sans nom' }),
           el('div', { class: 'meta', text: [LIBELLES[statutDe(c)], prixTexte(c.prix)].filter(Boolean).join(' · ') }),
           boutons)));
     });
-    activerTri(ul, (ordre) => reordonnerCouteaux(ordre));
   }
 
   async function action(libelle, tache) {
