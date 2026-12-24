@@ -67,7 +67,7 @@ Si votre nouveau fichier porte un autre nom ou un autre format (par exemple `ima
 
 ## 7. Photos : couteaux et atelier
 
-- Chaque couteau accepte de 1 à 3 photos (page privée > Couteaux > Ajouter ou Modifier). La première s'affiche dans la collection, la deuxième apparaît quand on passe la souris dessus, et les trois sont visibles dans la fiche.
+- Chaque couteau accepte de 1 à 5 photos (page privée > Couteaux > Ajouter ou Modifier). La première s'affiche dans la collection, la deuxième apparaît quand on passe la souris dessus, et toutes sont visibles dans la fiche.
 - L'onglet « Photos de l'atelier » de la page privée permet d'ajouter autant de photos que vous voulez. Elles s'affichent sous le texte de la partie « L'atelier », et un clic les agrandit. Vous pouvez les réordonner (Avancer / Reculer) ou les retirer.
 
 ## 8. Compteur de visites (GoatCounter)

@@ -7,7 +7,7 @@
   const FICHIER_COUTEAUX = 'data/knives.json';
   const FICHIER_SITE = 'data/site.json';
   const CLE_STOCKAGE = 'thallions-connexion';
-  const MAX_PHOTOS = 3;
+  const MAX_PHOTOS = 5;
   const LIEN_OK = /^https:\/\/[^\s"'<>]+$/;
   const LIBELLES = { disponible: 'Disponible', commande: 'Sur commande' };
   const statutDe = (c) => (LIBELLES[c && c.statut] ? c.statut : 'disponible');
@@ -751,7 +751,7 @@
     const nom = f.elements.nom.value.trim();
     if (!nom) { dire(msg, 'Indiquez le nom du couteau.', true); return; }
 
-    if (lot.length < 1) { dire(msg, 'Ajoutez au moins une photo (jusqu\'à 3).', true); return; }
+    if (lot.length < 1) { dire(msg, 'Ajoutez au moins une photo (jusqu\'à 5).', true); return; }
 
     const prixBrut = parseFloat(f.elements.prix.value.replace(',', '.'));
     const lien = f.elements.lien.value.trim();
