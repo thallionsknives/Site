@@ -1,6 +1,29 @@
 {
   "couteaux": [
     {
+      "id": "le-couteau-a-huitres-n-g-my1lqxy8",
+      "nom": "Le couteau à huitres \"N.G.\"",
+      "prix": 60,
+      "statut": "disponible",
+      "longueur": "12,5cm",
+      "lame": "Acier inoxydable 3mm",
+      "manche": "Pêcher",
+      "guillochage": "",
+      "finition": "Brossé",
+      "incrustation": "",
+      "rivet": "Penta2",
+      "insertion": "",
+      "separation": "",
+      "lienAchat": "",
+      "description": "Couteau à huîtres ergonomique, \nLame en acier inoxydable X50crmov15 de 3mm d'épaisseur.\nBois de pêcher stabilisé.",
+      "photos": [
+        "images/couteaux/le-couteau-a-huitres-n-g-my1lqxy8-my1lqy791.webp",
+        "images/couteaux/le-couteau-a-huitres-n-g-my1lqxy8-my1lr0492.webp",
+        "images/couteaux/le-couteau-a-huitres-n-g-my1lqxy8-my1lr1vw3.webp"
+      ],
+      "date": "2026-12-24"
+    },
+    {
       "id": "le-b-o-t-mxj0h09p",
       "nom": "Le B.O.T.",
       "prix": 80,
