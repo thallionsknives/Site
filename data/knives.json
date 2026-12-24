@@ -122,7 +122,7 @@
       "id": "l-ocean-mvgeyl4y",
       "nom": "L'Océan",
       "prix": 55,
-      "statut": "disponible",
+      "statut": "commande",
       "longueur": "12,5 cm",
       "lame": "Acier inoxydable, 5 cm",
       "manche": "Frêne stabilisé bleu",
@@ -136,7 +136,8 @@
       "description": "Couteau à huître\n- Manche ergonomique en frêne stabilisé\n- lame inoxydable : X50CrMoV15",
       "photos": [
         "images/couteaux/l-ocean-mvgeyl4y-mvgeyom02.webp",
-        "images/couteaux/l-ocean-mvgeyl4y-mvgeymzh1.webp"
+        "images/couteaux/l-ocean-mvgeyl4y-mvgeymzh1.webp",
+        "images/couteaux/l-ocean-mvgeyl4y-my1msepp1.webp"
       ],
       "date": "2026-10-20"
     },
