@@ -1,6 +1,31 @@
 {
   "couteaux": [
     {
+      "id": "kiridashi-2-my3c04v6",
+      "nom": "Kiridashi 2",
+      "prix": 55,
+      "statut": "commande",
+      "longueur": "9cm",
+      "lame": "Acier inoxydable,  3,5cm",
+      "manche": "Frêne stabilisé noir",
+      "guillochage": "",
+      "finition": "Miroir",
+      "incrustation": "",
+      "rivet": "Lune",
+      "insertion": "",
+      "separation": "",
+      "lienAchat": "",
+      "description": "Kiridashi \n- Manche en frêne stabilisé noir.\n- Lame acier inoxydable X50CrMoV15",
+      "photos": [
+        "images/couteaux/kiridashi-2-my3c04v6-my3c058q1.webp",
+        "images/couteaux/kiridashi-2-my3c04v6-my3c07pq2.webp",
+        "images/couteaux/kiridashi-2-my3c04v6-my3c0a7b3.webp",
+        "images/couteaux/kiridashi-2-my3c04v6-my3c0d3v4.webp",
+        "images/couteaux/kiridashi-2-my3c04v6-my3c0g3p5.webp"
+      ],
+      "date": "2026-12-25"
+    },
+    {
       "id": "le-couteau-a-huitres-n-g-my1lqxy8",
       "nom": "Le couteau à huitres \"N.G.\"",
       "prix": 60,
