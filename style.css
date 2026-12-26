@@ -361,3 +361,23 @@ dialog::backdrop { background: rgba(21, 26, 29, .6); }
 @media (max-width: 340px) { .menu li { padding-inline: 4px; } }
 
 .pied-liens { display: inline-flex; gap: 22px; flex-wrap: wrap; }
+
+/* Fiche d'un couteau sur téléphone : rien ne doit dépasser en largeur,
+   quel que soit le format des photos */
+.fiche-corps > * { min-width: 0; }
+.galerie .zoom-btn { width: 100%; }
+.specs { grid-template-columns: max-content minmax(0, 1fr); }
+.infos h2, .specs dd, .description { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .fiche-corps { grid-template-columns: minmax(0, 1fr); } }
+/* Petits écrans : chaque caractéristique est écrite sous son intitulé */
+@media (max-width: 480px) {
+  .infos { padding-inline: 18px; }
+  .specs { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .specs dt { font-size: .88rem; }
+  .specs dd { margin-bottom: 10px; }
+  .fiche-actions .bouton { width: 100%; justify-content: center; text-align: center; padding-inline: 1em; }
+}
+/* Le bouton « Fermer » reste en haut sans rétrécir la fiche */
+@media (max-width: 760px) {
+  .fermer { float: none; display: block; width: max-content; height: 38px; margin: 10px 10px -48px auto; }
+}
