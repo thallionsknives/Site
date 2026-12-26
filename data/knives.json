@@ -1,6 +1,31 @@
 {
   "couteaux": [
     {
+      "id": "le-punisher-my4l8si4",
+      "nom": "Le Punisher",
+      "prix": 150,
+      "statut": "commande",
+      "longueur": "21cm",
+      "lame": "Acier inoxydable, 10.5cm",
+      "manche": "Chêne échauffé",
+      "guillochage": "Épines de rose",
+      "finition": "Satinée et miroir",
+      "incrustation": "Punisher",
+      "rivet": "",
+      "insertion": "Frêne stabilisé bleu",
+      "separation": "Fibre de verre blanche 1mm",
+      "lienAchat": "",
+      "description": "Couteau avec:\n- lame en acier inoxydable X50CrMoV15 de 3mm.\n- finition de lame miroir et satiné \n- Guillochage épines de rose\n- incrustation personnalisé punisher",
+      "photos": [
+        "images/couteaux/le-punisher-my4l8si4-my4l8spi1.webp",
+        "images/couteaux/le-punisher-my4l8si4-my4l8ucj2.webp",
+        "images/couteaux/le-punisher-my4l8si4-my4l8vz53.webp",
+        "images/couteaux/le-punisher-my4l8si4-my4l8xcm4.webp",
+        "images/couteaux/le-punisher-my4l8si4-my4l8yw95.webp"
+      ],
+      "date": "2026-12-26"
+    },
+    {
       "id": "kiridashi-2-my3c04v6",
       "nom": "Kiridashi 2",
       "prix": 55,
